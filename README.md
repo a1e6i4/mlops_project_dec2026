@@ -47,7 +47,7 @@ jupyter nbconvert --execute --to notebook --inplace 01_training.ipynb 02_pipelin
 Заполните `.env`, как описано выше. Запуск обучения:
 
 ```bash
-docker compose up --build --exit-code-from train
+docker compose up --build --exit-code-from train train
 ```
 
 Сервис `train` читает S3, обучает Pipeline, выводит тестовые метрики и
@@ -62,6 +62,29 @@ docker compose up --build --exit-code-from train
 python -m mlops.train --model-path artifacts/model.pkl
 ```
 
+## Docker API
+
+```bash
+docker compose up --build
+```
+
+Compose сначала запускает обучение. После его успешного завершения `api`
+загружает Pipeline из того же volume. API доступен на `localhost`,
+порт по умолчанию 8000; `API_PORT` в `.env` задаёт другой порт.
+Volume подключён к API для чтения.
+
+В другом терминале отправьте пакет из двух объявлений:
+
+```bash
+curl --noproxy '*' --fail-with-body "http://$(docker compose port api 8000)/predict" \
+  -H 'Content-Type: application/json' \
+  --data-binary @examples/predict.json
+```
+
+Ответ содержит `predictions` в порядке входных `instances`, в исходной шкале цены.
+Для `bathrooms`, `bedrooms`, `beds` и `minimum_nights` допустим `null`;
+остальные поля обязательны. Схема запроса доступна по пути `/docs`.
+
 ## Файлы
 
 - `01_training.ipynb`: чтение S3, анализ данных, сравнение моделей и тестовые метрики.
@@ -69,8 +92,11 @@ python -m mlops.train --model-path artifacts/model.pkl
 - `mlops/data.py`: чтение, проверка данных, удаление дублей и временное разбиение.
 - `mlops/model.py`: преобразования, модели, метрики и сохранение Pipeline.
 - `mlops/train.py`: обучение и оценка из командной строки.
-- `Dockerfile.train`, `compose.yaml`: образ и сервис обучения с volume для модели.
+- `mlops/api.py`: пакетный POST `/predict` и загрузка Pipeline при старте.
+- `Dockerfile.train`, `Dockerfile.api`, `compose.yaml`: образы и сервисы с общим volume модели.
+- `examples/predict.json`: пример запроса к API.
 - `requirements.txt`: зависимости общего кода; `requirements-notebooks.txt`: окружение ноутбуков.
+- `requirements-api.txt`: зависимости API.
 
 ## Результаты
 
