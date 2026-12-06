@@ -1,9 +1,13 @@
+import pickle
+from pathlib import Path
+
 import numpy as np
 from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 from mlops.data import CATEGORICAL_FEATURES, NUMERIC_FEATURES
@@ -40,3 +44,23 @@ def regression_metrics(y_true, y_pred):
         "rmse": root_mean_squared_error(y_true, y_pred),
         "r2": r2_score(y_true, y_pred),
     }
+
+
+def make_pipeline(name="random_forest_log"):
+    return Pipeline([
+        ("preprocessor", make_preprocessor()),
+        ("model", make_regressor(name)),
+    ])
+
+
+def save_pipeline(pipeline, path="artifacts/model.pkl"):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("wb") as stream:
+        pickle.dump(pipeline, stream, protocol=pickle.HIGHEST_PROTOCOL)
+    return path
+
+
+def load_pipeline(path="artifacts/model.pkl"):
+    with Path(path).open("rb") as stream:
+        return pickle.load(stream)
