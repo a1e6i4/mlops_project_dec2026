@@ -42,12 +42,34 @@ jupyter nbconvert --execute --to notebook --inplace 01_training.ipynb 02_pipelin
 Загрузчик обращается к S3 напрямую. Окружение, локальные данные, артефакты и
 файлы с ключами исключены из Git через `.gitignore`.
 
+## Docker Batch
+
+Заполните `.env`, как описано выше. Запуск обучения:
+
+```bash
+docker compose up --build --exit-code-from train
+```
+
+Сервис `train` читает S3, обучает Pipeline, выводит тестовые метрики и
+завершается с кодом 0. Модель сохраняется в `/models/model.pkl` внутри
+именованного volume `models` и остаётся доступной после завершения контейнера.
+В образ копируются зависимости и Python-код; параметры S3 передаются из `.env`
+при запуске контейнера.
+
+Тот же скрипт можно запустить в `.venv` после загрузки переменных из `.env`:
+
+```bash
+python -m mlops.train --model-path artifacts/model.pkl
+```
+
 ## Файлы
 
 - `01_training.ipynb`: чтение S3, анализ данных, сравнение моделей и тестовые метрики.
 - `02_pipeline.ipynb`: обучение Pipeline, сохранение через pickle и проверка загрузки.
 - `mlops/data.py`: чтение, проверка данных, удаление дублей и временное разбиение.
 - `mlops/model.py`: преобразования, модели, метрики и сохранение Pipeline.
+- `mlops/train.py`: обучение и оценка из командной строки.
+- `Dockerfile.train`, `compose.yaml`: образ и сервис обучения с volume для модели.
 - `requirements.txt`: зависимости общего кода; `requirements-notebooks.txt`: окружение ноутбуков.
 
 ## Результаты

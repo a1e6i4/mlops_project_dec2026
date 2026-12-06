@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+COPY requirements.txt .
+RUN env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
+    -u http_proxy -u https_proxy -u all_proxy \
+    python -m pip --isolated install --no-cache-dir -r requirements.txt
+
+COPY mlops ./mlops
+CMD ["python", "-m", "mlops.train"]
