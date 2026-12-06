@@ -1,5 +1,7 @@
 **
 !Dockerfile.train
+!Dockerfile.api
 !requirements.txt
+!requirements-api.txt
 !mlops/
 !mlops/*.py

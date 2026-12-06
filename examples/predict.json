@@ -1,0 +1,28 @@
+{
+  "instances": [
+    {
+      "latitude": 51.51,
+      "longitude": -0.13,
+      "accommodates": 2,
+      "bathrooms": 1,
+      "bedrooms": 1,
+      "beds": 1,
+      "minimum_nights": 2,
+      "neighbourhood_cleansed": "Westminster",
+      "property_type": "Entire rental unit",
+      "room_type": "Entire home/apt"
+    },
+    {
+      "latitude": 51.48,
+      "longitude": -0.12,
+      "accommodates": 1,
+      "bathrooms": 1,
+      "bedrooms": 1,
+      "beds": null,
+      "minimum_nights": 1,
+      "neighbourhood_cleansed": "Lambeth",
+      "property_type": "Private room in home",
+      "room_type": "Private room"
+    }
+  ]
+}
