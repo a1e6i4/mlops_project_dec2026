@@ -1,2 +1,12 @@
 references/
 secretkeys.py
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/
+artifacts/
+.env*
+!.env.example
+*.py[cod]
+*.pkl
+.DS_Store
