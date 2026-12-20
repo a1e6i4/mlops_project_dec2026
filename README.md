@@ -85,10 +85,24 @@ curl --noproxy '*' --fail-with-body "http://$(docker compose port api 8000)/pred
 Для `bathrooms`, `bedrooms`, `beds` и `minimum_nights` допустим `null`;
 остальные поля обязательны. Схема запроса доступна по пути `/docs`.
 
+## MLflow
+
+С настроенными переменными S3 выполните:
+
+```bash
+python -m pip install -r requirements-mlflow.txt
+jupyter nbconvert --execute --to notebook --inplace 03_mlflow.ipynb
+```
+
+Ноутбук сравнивает три конфигурации Random Forest. Параметры, тестовые метрики
+и Pipeline сохраняются локально в `artifacts/mlflow`; таблица сравнения остаётся
+в ноутбуке. Проверяется загрузка модели из артефакта MLflow.
+
 ## Файлы
 
 - `01_training.ipynb`: чтение S3, анализ данных, сравнение моделей и тестовые метрики.
 - `02_pipeline.ipynb`: обучение Pipeline, сохранение через pickle и проверка загрузки.
+- `03_mlflow.ipynb`: эксперименты MLflow и сравнение параметров модели.
 - `mlops/data.py`: чтение, проверка данных, удаление дублей и временное разбиение.
 - `mlops/model.py`: преобразования, модели, метрики и сохранение Pipeline.
 - `mlops/train.py`: обучение и оценка из командной строки.
