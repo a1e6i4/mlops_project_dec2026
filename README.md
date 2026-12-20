@@ -108,12 +108,18 @@ pytest
 Тесты используют синтетические данные и mock S3. Pipeline обучается на восьми
 строках с пятью деревьями; API проверяется через FastAPI TestClient.
 
+## CI
+
+GitHub Actions устанавливает Python 3.13 и `requirements-test.txt`, затем запускает
+`pytest` при `push` и `pull_request`.
+
 ## Файлы
 
 - `01_training.ipynb`: чтение S3, анализ данных, сравнение моделей и тестовые метрики.
 - `02_pipeline.ipynb`: обучение Pipeline, сохранение через pickle и проверка загрузки.
 - `03_mlflow.ipynb`: эксперименты MLflow и сравнение параметров модели.
 - `tests/`: чтение и подготовка данных, Pipeline, сериализация и API.
+- `.github/workflows/tests.yml`: запуск тестов в GitHub Actions.
 - `mlops/data.py`: чтение, проверка данных, удаление дублей и временное разбиение.
 - `mlops/model.py`: преобразования, модели, метрики и сохранение Pipeline.
 - `mlops/train.py`: обучение и оценка из командной строки.
