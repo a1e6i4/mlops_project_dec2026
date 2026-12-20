@@ -98,11 +98,22 @@ jupyter nbconvert --execute --to notebook --inplace 03_mlflow.ipynb
 и Pipeline сохраняются локально в `artifacts/mlflow`; таблица сравнения остаётся
 в ноутбуке. Проверяется загрузка модели из артефакта MLflow.
 
+## Тесты
+
+```bash
+python -m pip install -r requirements-test.txt
+pytest
+```
+
+Тесты используют синтетические данные и mock S3. Pipeline обучается на восьми
+строках с пятью деревьями; API проверяется через FastAPI TestClient.
+
 ## Файлы
 
 - `01_training.ipynb`: чтение S3, анализ данных, сравнение моделей и тестовые метрики.
 - `02_pipeline.ipynb`: обучение Pipeline, сохранение через pickle и проверка загрузки.
 - `03_mlflow.ipynb`: эксперименты MLflow и сравнение параметров модели.
+- `tests/`: чтение и подготовка данных, Pipeline, сериализация и API.
 - `mlops/data.py`: чтение, проверка данных, удаление дублей и временное разбиение.
 - `mlops/model.py`: преобразования, модели, метрики и сохранение Pipeline.
 - `mlops/train.py`: обучение и оценка из командной строки.
