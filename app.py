@@ -59,7 +59,9 @@ def main():
 
     combined = pd.concat([values.to_frame("prediction").assign(sample=name)
                           for name, values in datasets.items()], ignore_index=True)
-    color = alt.Color("sample:N", title="Выборка")
+    color = alt.Color("sample:N", title="Выборка", scale=alt.Scale(
+        domain=labels, range=["#0072B2", "#D55E00"],
+    ))
     histogram = alt.Chart(combined).transform_joinaggregate(
         total="count()", groupby=["sample"],
     ).transform_calculate(weight="1 / datum.total").mark_bar(opacity=.5).encode(
