@@ -22,13 +22,15 @@ def make_preprocessor():
     ])
 
 
-def make_regressor(name="random_forest_log"):
+def make_regressor(name="random_forest_log", **forest_params):
     if name == "median":
         return DummyRegressor(strategy="median")
-    forest = RandomForestRegressor(
-        n_estimators=200, max_depth=18, min_samples_leaf=3,
-        random_state=42, n_jobs=2,
-    )
+    parameters = {
+        "n_estimators": 200, "max_depth": 18, "min_samples_leaf": 3,
+        "random_state": 42, "n_jobs": 2,
+    }
+    parameters.update(forest_params)
+    forest = RandomForestRegressor(**parameters)
     if name == "random_forest":
         return forest
     if name == "random_forest_log":
@@ -46,10 +48,10 @@ def regression_metrics(y_true, y_pred):
     }
 
 
-def make_pipeline(name="random_forest_log"):
+def make_pipeline(name="random_forest_log", **forest_params):
     return Pipeline([
         ("preprocessor", make_preprocessor()),
-        ("model", make_regressor(name)),
+        ("model", make_regressor(name, **forest_params)),
     ])
 
 
