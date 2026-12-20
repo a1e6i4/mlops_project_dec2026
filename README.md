@@ -113,6 +113,20 @@ pytest
 GitHub Actions устанавливает Python 3.13 и `requirements-test.txt`, затем запускает
 `pytest` при `push` и `pull_request`.
 
+## Streamlit
+
+```bash
+python -m pip install -r requirements-streamlit.txt
+streamlit run app.py
+```
+
+Загрузите два CSV со столбцом `prediction` или выберите готовый пример.
+Приложение показывает статистики, гистограмму и накопленную долю для обеих выборок.
+CSV должны содержать конечные числовые предсказания.
+
+Примеры содержат по 500 предсказаний Pipeline ДЗ1: июньский срез (обучение)
+и сентябрьский (тест). Приложение читает CSV локально.
+
 ## Файлы
 
 - `01_training.ipynb`: чтение S3, анализ данных, сравнение моделей и тестовые метрики.
@@ -120,6 +134,7 @@ GitHub Actions устанавливает Python 3.13 и `requirements-test.txt`
 - `03_mlflow.ipynb`: эксперименты MLflow и сравнение параметров модели.
 - `tests/`: чтение и подготовка данных, Pipeline, сериализация и API.
 - `.github/workflows/tests.yml`: запуск тестов в GitHub Actions.
+- `app.py`, `examples/predictions_*.csv`: анализ и сравнение предсказаний в Streamlit.
 - `mlops/data.py`: чтение, проверка данных, удаление дублей и временное разбиение.
 - `mlops/model.py`: преобразования, модели, метрики и сохранение Pipeline.
 - `mlops/train.py`: обучение и оценка из командной строки.
